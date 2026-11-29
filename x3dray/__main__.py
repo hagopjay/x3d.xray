@@ -19,6 +19,7 @@ Steps, in pipeline order (all but `spec --brief` and `mcp` write into --data or 
   lab      --out DIR [--xite D]                 synthetic, offline bridge investigation laboratory
   observatory --out DIR [--xite D --font F]     geometry audit, typed traversal and replayable investigations
   verify-scene --scene X --plan P --bundle B   independent static constellation verification
+  kaggle   fixture|ingest|analyze|build|all    the Kaggle lane: kaggle-solutions listing -> analysis, value-map X3D world and dashboard (python -m x3dray kaggle --help)
 """
 
 from __future__ import annotations
@@ -323,6 +324,11 @@ def cmd_mcp(a) -> int:
 
 
 def main(argv=None) -> int:
+    args = sys.argv[1:] if argv is None else list(argv)
+    if args and args[0] == "kaggle":       # the Kaggle lane has its own steps: python -m x3dray kaggle --help
+        from .kaggle import cli as kaggle_cli
+
+        return kaggle_cli.main(args[1:])
     p = argparse.ArgumentParser(prog="x3dray", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = p.add_subparsers(dest="cmd", required=True)
 
