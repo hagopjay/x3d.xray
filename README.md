@@ -1,5 +1,20 @@
 # x3d.xray
 
+## Kaggle lane
+
+The same rules, pointed at Kaggle: the kaggle-solutions listing (github.com/faridrashidi/kaggle-solutions, `data/competitions.yml`) becomes an analysis,
+a value-map X3D world you fly through, and a self-contained dashboard.
+
+```sh
+python3 -m x3dray kaggle all --input path/to/competitions.yml --data data/kaggle --out out/kaggle
+python3 -m http.server 8765 --directory out/kaggle   # index.html (dashboard), world.html (3D)
+python3 -m x3dray kaggle fixture --out /tmp/fx && python3 -m x3dray kaggle all --input /tmp/fx/competitions.yml --synthetic --data /tmp/d --out /tmp/o
+```
+
+Unknown is not zero (a team count of 0, an unreadable prize or an unfinished competition's write-ups are unknown), the 8 looks are declared before the data is read and
+graded by robustness checks, numbers come from code, and claims that need data we do not have are listed as unmeasured with the test that would settle them.
+See `docs/kaggle-lane.md`.
+
 ## Development pass: evidence boundaries and bridge laboratory
 
 This working development pass adds a deterministic, synthetic investigation lab:
