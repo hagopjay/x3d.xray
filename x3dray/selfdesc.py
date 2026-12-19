@@ -21,7 +21,7 @@ import os
 import re
 import subprocess
 
-from . import __version__
+from . import __version__, gitio
 
 PKG = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(PKG)
@@ -232,6 +232,7 @@ def describe(dataset: dict, profile: dict, stamp: str | None = None, family_cfg:
         "repo": "https://github.com/hagopjay/x3d.xray",
         "git": {"head": head[:12] if head else None, "branch": _git("rev-parse", "--abbrev-ref", "HEAD"),
                 "uncommitted_changes": bool(status), "commits": int(_git("rev-list", "--count", "HEAD") or 0)},
+        "runtime": {"git_version": gitio.strict_read_support()["git_version"], "strict_object_reads": gitio.strict_read_support()["strict_object_reads"]},
         "built_at": stamp,
         "modules": len(mods), "lines_of_code": sum(m["lines"] for m in mods),
         "code_digest": _sha("".join(m["sha256"] for m in mods).encode())[:16],

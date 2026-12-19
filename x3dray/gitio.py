@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import functools
 import os
 import subprocess
 
@@ -57,6 +58,29 @@ def local_git_bytes(repo: str, *args: str, timeout: int = 120) -> bytes:
     if proc.returncode:
         raise RuntimeError("local Git object read failed")
     return proc.stdout
+
+
+MIN_GIT_STRICT = "2.44"
+
+
+@functools.lru_cache(maxsize=1)
+def strict_read_support() -> dict:
+    """Whether the installed git accepts --no-lazy-fetch, probed rather than inferred from a version string.
+
+    Distributions backport features, so the probe is the authority and the
+    version string is only reported. The result holds no paths or repository
+    data. Call ``strict_read_support.cache_clear()`` after changing PATH.
+    """
+    out = {"git_version": None, "strict_object_reads": False, "min_git": MIN_GIT_STRICT}
+    try:
+        ver = subprocess.run(["git", "--version"], capture_output=True, text=True, errors="replace", timeout=20, env=read_environment())
+        if ver.returncode == 0 and ver.stdout.startswith("git version "):
+            out["git_version"] = ver.stdout[len("git version "):].strip().split(" ")[0] or None
+        probe = subprocess.run(["git", "--no-lazy-fetch", "version"], capture_output=True, timeout=20, env=read_environment())
+        out["strict_object_reads"] = probe.returncode == 0
+    except (OSError, subprocess.SubprocessError):
+        pass
+    return out
 
 
 def is_repository(repo: str) -> bool:

@@ -35,6 +35,8 @@
     {"name": "splat-transform", "dir": "hagopjay/splat-transform", "kind": "fork-idle", "visibility": "public", "role": "PlayCanvas splat-transform fork, no own commits", "aliases": ["hagopjay/splat-transform"]},
     {"name": "x3d-coopilot", "dir": "hagopjay/x3d-coopilot", "kind": "fork-idle", "visibility": "public", "role": "X3D authoring-assistant fork, no own commits", "aliases": ["hagopjay/x3d-coopilot", "x3d-coopilot"]},
     {"name": "blender-mcp", "dir": "hagopjay/blender-mcp", "kind": "fork-idle", "visibility": "public", "role": "Blender MCP fork, no own commits", "aliases": ["hagopjay/blender-mcp"]},
+    {"name": "x3d.wgpu", "dir": "hagopjay/x3d.wgpu", "kind": "own", "visibility": "private", "role": "Rust and wgpu X3D renderer: x3d-scene, x3d-render and x3d-web crates, spec-oracle conformance", "aliases": ["x3d.wgpu", "x3d-wgpu"]},
+    {"name": "x3d.lab", "dir": "hagopjay/x3d.lab", "kind": "own", "visibility": "private", "role": "notebooks and labs: MCP starter, Unreal fidelity lab", "aliases": ["x3d.lab", "x3d-lab"]},
     {"name": "x3d.xray", "dir": "x3d.xray", "kind": "own", "visibility": "public", "role": "this tool: EDA with X3D output", "aliases": ["x3d.xray", "x3d-ray", "x3dray"],
      "observer": true,
      "uses": {"x3d_mcp": "the gates validate the scene with the fork's X3D 4.0 XSD and its validator (x3dray/gates.py)",

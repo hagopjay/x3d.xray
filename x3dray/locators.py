@@ -243,6 +243,11 @@ def make_locator(repo: str, repo_id: str, revision_oid: str, path: str, **span_a
     try:
         fmt, mode, blob_oid, content = _read_source(repo, revision_oid, path)
     except (RuntimeError, OSError, subprocess.SubprocessError, UnicodeError):
+        support = gitio.strict_read_support()
+        if not support["strict_object_reads"]:
+            # Only the git version and a fixed remedy: no path, OID or git stderr.
+            raise ValueError(f"immutable local source is unavailable: git {support['git_version'] or 'of unknown version'} "
+                             f"does not support --no-lazy-fetch (needs git {support['min_git']} or newer)") from None
         raise ValueError("immutable local source is unavailable") from None
     return locator_from_blob(repo_id, revision_oid, fmt, blob_oid, path, content, mode=mode, **span_and_detector)
 
