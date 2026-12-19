@@ -16,6 +16,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "24"
+      - run: git --version
       - run: python -m pip install --no-deps .
       - run: python -m unittest discover -s tests -v
       - run: node --check x3dray/web/tools.js && node --check x3dray/web/notebook.js && node --check x3dray/web/mcp.mjs && node --check x3dray/lab_web/lab.js

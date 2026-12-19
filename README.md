@@ -206,7 +206,7 @@ this data is a follow-up; the scene gate's scope is unchanged.
 
 ## Run it
 
-Python 3.10+, git and Node 18+. The XSD gate needs `xmllint`; the live gate needs Playwright with Chromium; the Loom gate needs an
+Python 3.10+, git 2.44+ (strict locator reads need `--no-lazy-fetch`; older git fails closed, see `gitio.strict_read_support`) and Node 18+. The XSD gate needs `xmllint`; the live gate needs Playwright with Chromium; the Loom gate needs an
 [x3d.onto](https://github.com/hagopjay/x3d.onto) clone, and the fork validator and XSD come from an
 [x3d_mcp](https://github.com/hagopjay/x3d_mcp) clone. The page vendors X_ITE 16.7.0 (`x_ite` dist folder) and a TTF label font.
 
